@@ -15,6 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 -->
 
+## 0.16.7 - 2026-12-03
+
+### Added
+
+- `NoindexQueryStringMiddleware`: responses for URLs with a query string get `X-Robots-Tag: noindex, follow`, so search engines don't index endless filter/sort/tracking variants of a page (e.g. "Duplicate without user-selected canonical" in Search Console). Plain URLs stay indexable; a view can set its own `X-Robots-Tag` to opt out
+
 ## 0.16.6 - 2026-12-03
 
 ### Security

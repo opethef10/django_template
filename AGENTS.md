@@ -205,6 +205,10 @@ Useful facts about this app for AI assistants.
 - Returns 404 if no `.md` template exists for the resolved view
 - Create `<template>.md` next to an existing `<template>.html` to enable this for a page
 
+### Search engine indexing of query-string URLs
+
+`NoindexQueryStringMiddleware` (`src/middleware.py`) adds `X-Robots-Tag: noindex, follow` to every response whose URL has a query string (filters, sorting, tracking parameters). The plain URLs, which the sitemap lists, stay indexable. To have a query URL indexed (e.g. `?page=2`), set `X-Robots-Tag` in that view; the middleware leaves an existing header alone. Don't block query URLs in `robots.txt` instead: Google can't see a `noindex` on a URL it may not fetch.
+
 ### `md_link` filter
 
 `src/tags/markdown_tags.py` provides an `md_link` filter that appends `.md` to a URL, useful for linking between markdown variants:
