@@ -15,6 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 -->
 
+## 0.16.6 - 2026-12-03
+
+### Security
+
+- `/admin/login/` redirects to allauth's login page (`secure_admin_login` in `src/urls.py`). Django's admin login has no rate limiting, so it allowed unlimited password guesses; now admin logins get allauth's limits (5 failed attempts per 5 minutes per account, 10 per minute per IP). Logged-in non-staff users get 403 on `/admin/` instead of the admin login form
+
 ## 0.16.5 - 2026-12-03
 
 ### Changed

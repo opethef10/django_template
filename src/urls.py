@@ -13,6 +13,7 @@ Including another URLconf
     1. Import the 'include()' function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from allauth.account.decorators import secure_admin_login
 from django.contrib import admin
 from django.urls import path, include
 from django.conf.urls.static import static
@@ -24,6 +25,8 @@ from .views import HomeView, ContactView, SearchView, LLMView, SecureMDEditorUpl
 admin.site.site_header = settings.ADMIN_SITE_HEADER
 admin.site.site_title = settings.ADMIN_SITE_TITLE
 admin.site.index_title = settings.ADMIN_SITE_INDEX_TITLE
+# Send /admin/login/ to allauth's login page, so admin logins get its rate limits (and MFA, if enabled)
+admin.site.login = secure_admin_login(admin.site.login)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
