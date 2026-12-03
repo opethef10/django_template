@@ -170,6 +170,7 @@ This template uses `django-allauth` for authentication:
 - Custom signup form with honeypot field (`src.forms.CustomSignupForm`)
 - Custom account adapter: `src.adapters.CustomAccountAdapter`
 - Session duration: 1 year by default
+- Admin login goes through allauth: `admin.site.login = secure_admin_login(admin.site.login)` in `src/urls.py` redirects `/admin/login/` to `/accounts/login/?next=...`, so admin logins get allauth's rate limits (Django's own admin login has none). Logged-in non-staff users get 403 on `/admin/`
 
 **Do not change AUTHENTICATION_BACKENDS** unless you also update the adapter.
 
