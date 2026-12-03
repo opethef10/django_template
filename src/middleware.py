@@ -89,3 +89,22 @@ class MarkdownMiddleware:
             except TemplateDoesNotExist:
                 pass
         return False
+
+
+class NoindexQueryStringMiddleware:
+    """Ask search engines not to index URL variants with a query string.
+
+    Filters, sorting and tracking parameters (?series=..., ?utm_source=...) create endless
+    near-duplicate URLs. The plain URL, which is what the sitemap lists, stays indexable, and
+    links on the page are still followed. A view that wants a query URL indexed (e.g. ?page=2)
+    can set its own X-Robots-Tag header, which is left alone.
+    """
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        if request.GET and "X-Robots-Tag" not in response:
+            response["X-Robots-Tag"] = "noindex, follow"
+        return response

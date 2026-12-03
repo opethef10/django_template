@@ -67,6 +67,7 @@ MIDDLEWARE = [
     "django.contrib.redirects.middleware.RedirectFallbackMiddleware",
     "allauth.account.middleware.AccountMiddleware",
     "src.middleware.MarkdownMiddleware",
+    "src.middleware.NoindexQueryStringMiddleware",
 ]
 
 TEMPLATES = [
