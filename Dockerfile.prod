@@ -24,6 +24,12 @@ COPY . .
 
 RUN mkdir -p /app/var /app/backups && chown appuser:appuser /app/var /app/backups
 
+# Collect static files into the image (STATIC_ROOT=/app/staticfiles, outside the /app/var volume).
+# Production settings need these values to load; collectstatic only copies and hashes files, so throwaway values are fine.
+# Runs after /app/var exists: production logging opens /app/var/proj.log.
+RUN DJANGO_SECRET_KEY=build-only DJANGO_ALLOWED_HOSTS=localhost PROJECT_SLUG=build PROJECT_NAME=build \
+    PROJECT_DESCRIPTION=build PROJECT_DOMAIN=localhost python manage.py collectstatic --noinput
+
 RUN chmod +x /usr/local/bin/entrypoint.sh && chown -R appuser:appuser /app
 
 USER appuser

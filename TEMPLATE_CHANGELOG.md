@@ -15,6 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 -->
 
+## 0.16.5 - 2026-12-03
+
+### Changed
+
+- Docker: static files are collected at image build time (`Dockerfile.prod`) instead of on every container start, saving several seconds of startup (and of downtime on each deploy). `STATIC_ROOT` in production settings moves out of the `/app/var` volume to `/app/staticfiles`; the old `/app/var/static` in existing volumes is no longer used and can be deleted
+
 ## 0.16.4 - 2026-12-03
 
 ### Added

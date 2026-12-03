@@ -15,6 +15,10 @@ SECURE_HSTS_SECONDS = 31536000
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
 
+# Static files are part of the image (collected at build time in Dockerfile.prod), not the /app/var volume:
+# the volume would hide anything the image puts under /app/var.
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
 WHITENOISE_MANIFEST_STRICT = False
 STORAGES = {
     "default": {
