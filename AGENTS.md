@@ -246,6 +246,7 @@ Django PWA configured with:
 - Languages: English and Turkish
 - Locale files in `src/locale/`
 - Translation strings use `gettext_lazy`
+- `.mo` files are gitignored: `scripts/update.sh` (PythonAnywhere) and `Dockerfile.prod` (at image build time) run `compilemessages`
 
 ## Apps Structure
 
