@@ -1,6 +1,6 @@
 FROM python:3.14-slim
 
-RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/* \
+RUN apt-get update && apt-get install -y --no-install-recommends curl gettext && rm -rf /var/lib/apt/lists/* \
     && useradd --create-home --shell /bin/bash appuser
 
 ENV PYTHONUNBUFFERED=1 \
@@ -23,6 +23,16 @@ COPY scripts/entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY . .
 
 RUN mkdir -p /app/var /app/backups && chown appuser:appuser /app/var /app/backups
+
+# Collect static files into the image (STATIC_ROOT=/app/staticfiles, outside the /app/var volume).
+# Production settings need these values to load; collectstatic only copies and hashes files, so throwaway values are fine.
+# Runs after /app/var exists: production logging opens /app/var/proj.log.
+RUN DJANGO_SECRET_KEY=build-only DJANGO_ALLOWED_HOSTS=localhost PROJECT_SLUG=build PROJECT_NAME=build \
+    PROJECT_DESCRIPTION=build PROJECT_DOMAIN=localhost python manage.py collectstatic --noinput
+
+# Compile translations into the image (.mo files are gitignored). Needs no settings, so none are loaded;
+# skipped when the project has no .po files (compilemessages fails when there is no locale folder).
+RUN if find src -name "*.po" -print -quit | grep -q .; then env -u DJANGO_SETTINGS_MODULE django-admin compilemessages; fi
 
 RUN chmod +x /usr/local/bin/entrypoint.sh && chown -R appuser:appuser /app
 
