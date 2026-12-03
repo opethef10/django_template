@@ -87,3 +87,6 @@ venv/
 
 # VS Code
 .vscode/
+
+# Collected static files (rebuilt inside the image)
+staticfiles/

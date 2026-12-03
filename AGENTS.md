@@ -160,6 +160,7 @@ Note: `pip install --group <name>` installs only that group's packages (requires
 ### Static/Media Files
 - Development: served from `src/static/` and `src/media/`
 - PythonAnywhere: collected to `var/static` and `var/media` (under `BASE_DIR`)
+- Docker: static files are collected at image build time into `staticfiles/` (`STATIC_ROOT` in `settings/production.py`, outside the `/app/var` volume, which would hide them); media stays in `var/media` on the volume. `scripts/entrypoint.sh` only runs `migrate` and starts gunicorn
 - Apps can have their own `static/` folders (Django finds them automatically)
 
 ## Allauth Integration
@@ -245,6 +246,7 @@ Django PWA configured with:
 - Languages: English and Turkish
 - Locale files in `src/locale/`
 - Translation strings use `gettext_lazy`
+- `.mo` files are gitignored: `scripts/update.sh` (PythonAnywhere) and `Dockerfile.prod` (at image build time) run `compilemessages`
 
 ## Apps Structure
 
