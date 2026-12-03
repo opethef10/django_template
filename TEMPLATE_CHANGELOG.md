@@ -15,6 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 -->
 
+## 0.16.3 - 2026-12-03
+
+### Fixed
+
+- Prod and staging compose healthchecks probe every 2s during startup (`start_interval: 2s`, `start_period: 60s`); with `interval: 30s` the first probe ran 30s after start, so Traefik (Dokploy) kept the container out of rotation and served 404 for about a minute on every deploy. Requires Docker Engine 25+
+
 ## 0.16.2 - 2026-11-25
 
 ### Changed
