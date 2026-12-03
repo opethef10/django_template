@@ -15,6 +15,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 -->
 
+## 0.16.4 - 2026-12-03
+
+### Added
+
+- `gunicorn.conf.py`: gunicorn settings in one file (bind, `GUNICORN_WORKERS`/`GUNICORN_THREADS`, access log); `scripts/entrypoint.sh` now runs just `gunicorn src.wsgi:application`
+- `DJANGO_TRUSTED_CLIENT_IP_HEADER` (production settings): header with the real client IP, e.g. `CF-Connecting-IP` behind Cloudflare Tunnel. Sets `ALLAUTH_TRUSTED_CLIENT_IP_HEADER`, so allauth rate limits count per visitor instead of per proxy
+
+### Changed
+
+- Gunicorn access log shows the real client IP (and Cloudflare country), host and duration in ms; drops the always-empty ident/user fields; `/health/` requests are no longer logged
+
 ## 0.16.3 - 2026-12-03
 
 ### Fixed
