@@ -109,8 +109,11 @@ All configuration via `.env` file. See `.env.example` for required variables.
 - `PROJECT_SLUG`, `PROJECT_NAME`, `PROJECT_DESCRIPTION`, `PROJECT_DOMAIN`
 - `DJANGO_SECRET_KEY`
 
-**Optional for Docker (read by `scripts/entrypoint.sh`):**
+**Optional for Docker (read by `gunicorn.conf.py` and `settings/production.py`):**
 - `GUNICORN_WORKERS` (default `2`) and `GUNICORN_THREADS` (default `1`); threads > 1 switches gunicorn to the gthread worker class
+- `DJANGO_TRUSTED_CLIENT_IP_HEADER`: header carrying the real client IP (`CF-Connecting-IP` behind Cloudflare; leave empty otherwise). Used by allauth rate limits and the gunicorn access log
+
+Gunicorn is configured in `gunicorn.conf.py` at the repository root (loaded automatically from `/app`): bind, workers/threads, the access log format (real IP, country, host, duration in ms) and a filter that hides `/health/` requests.
 
 **Required for PythonAnywhere:**
 - `DJANGO_ALLOWED_HOSTS` (comma-separated domain list)
